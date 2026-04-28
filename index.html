@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bisma Bakery</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  background:#fff8f0;
+}
+
+/* NAVBAR */
+header{
+  background:#ff4d6d;
+  padding:15px;
+  color:#fff;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+header h1{
+  font-size:22px;
+}
+
+nav a{
+  color:white;
+  margin:0 10px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+nav a:hover{
+  text-decoration:underline;
+}
+
+/* HOME */
+#home{
+  height:90vh;
+  background:url('https://images.unsplash.com/photo-1559620192-032c4bc4674e') no-repeat center/cover;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+}
+
+#home h2{
+  font-size:40px;
+  background:rgba(0,0,0,0.5);
+  padding:20px;
+  border-radius:10px;
+}
+
+/* SECTIONS */
+section{
+  padding:40px 20px;
+}
+
+/* PRODUCTS */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:white;
+  border-radius:10px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  overflow:hidden;
+  text-align:center;
+  padding-bottom:10px;
+}
+
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+
+.card h3{
+  margin:10px 0;
+}
+
+.card p{
+  color:#555;
+}
+
+button{
+  background:#ff4d6d;
+  color:white;
+  border:none;
+  padding:10px 15px;
+  margin-top:10px;
+  cursor:pointer;
+  border-radius:5px;
+}
+
+button:hover{
+  background:#e63950;
+}
+
+/* CART */
+#cart{
+  background:#ffe5ec;
+  padding:20px;
+  border-radius:10px;
+}
+
+#cart ul{
+  list-style:none;
+}
+
+#cart li{
+  margin:5px 0;
+}
+
+/* ABOUT */
+#about{
+  background:#fff0f3;
+}
+
+/* CONTACT */
+#contact form{
+  display:flex;
+  flex-direction:column;
+  max-width:400px;
+}
+
+#contact input, #contact textarea{
+  margin:10px 0;
+  padding:10px;
+}
+
+/* FOOTER */
+footer{
+  background:#ff4d6d;
+  color:white;
+  text-align:center;
+  padding:10px;
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  #home h2{
+    font-size:25px;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+  <h1>Bisma Bakery</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="#cart">Cart</a>
+  </nav>
+</header>
+
+<!-- HOME -->
+<section id="home">
+  <h2>Welcome to Bisma Bakery 🍰<br>Fresh & Delicious Cakes</h2>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <h2>Our Cakes</h2>
+  <div class="products">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1605478371310-a9f1e96b4ff4">
+      <h3>Chocolate Cake</h3>
+      <p>₹500</p>
+      <button onclick="addToCart('Chocolate Cake',500)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187">
+      <h3>Strawberry Cake</h3>
+      <p>₹450</p>
+      <button onclick="addToCart('Strawberry Cake',450)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1587248720327-8eb72564be1e">
+      <h3>Vanilla Cake</h3>
+      <p>₹400</p>
+      <button onclick="addToCart('Vanilla Cake',400)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1603532648955-039310d9ed75">
+      <h3>Black Forest</h3>
+      <p>₹550</p>
+      <button onclick="addToCart('Black Forest',550)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="cake.webp">
+      <h3>Red Velvet</h3>
+      <p>₹600</p>
+      <button onclick="addToCart('Red Velvet',600)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1627308595229-7830a5c91f9f">
+      <h3>Fruit Cake</h3>
+      <p>₹480</p>
+      <button onclick="addToCart('Fruit Cake',480)">Add to Cart</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- CART -->
+<section id="cart">
+  <h2>Your Cart 🛒</h2>
+  <ul id="cart-items"></ul>
+  <h3>Total: ₹<span id="total">0</span></h3>
+  <button onclick="checkout()">Checkout</button>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>About Us</h2>
+  <p>
+    Bisma Bakery is your go-to place for fresh, delicious, and beautifully crafted cakes.
+    We use high-quality ingredients to make every celebration special.
+  </p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact Us</h2>
+  <form onsubmit="submitForm(event)">
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea placeholder="Message" required></textarea>
+    <button type="submit">Send</button>
+  </form>
+</section>
+
+<footer>
+  <p>© 2026 Bisma Bakery | All Rights Reserved</p>
+</footer>
+
+<script>
+let cart = [];
+let total = 0;
+
+function addToCart(name, price){
+  cart.push({name, price});
+  total += price;
+  updateCart();
+}
+
+function updateCart(){
+  let list = document.getElementById("cart-items");
+  list.innerHTML = "";
+  
+  cart.forEach(item => {
+    let li = document.createElement("li");
+    li.textContent = item.name + " - ₹" + item.price;
+    list.appendChild(li);
+  });
+
+  document.getElementById("total").textContent = total;
+}
+
+function checkout(){
+  if(cart.length === 0){
+    alert("Cart is empty!");
+  } else {
+    alert("Order placed successfully!");
+    cart = [];
+    total = 0;
+    updateCart();
+  }
+}
+
+function submitForm(e){
+  e.preventDefault();
+  alert("Message sent successfully!");
+}
+</script>
+
+</body>
+</html>
